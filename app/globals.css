@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf9f6;
+  --foreground: #0f2e26;
+  --forest: #0f2e26;
+  --forest-deep: #0a211c;
+  --ivory: #faf9f6;
+  --gold: #c5a059;
+  --card: #ffffff;
+  --muted: #4e615b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-ivory: var(--ivory);
+  --color-gold: var(--gold);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-cormorant);
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--ivory);
+  color: var(--forest);
+}
+
+::selection {
+  background: #0f2e26;
+  color: #faf9f6;
+}
+
+:focus-visible {
+  outline: 2px solid #c5a059;
+  outline-offset: 3px;
+}
+
+::placeholder {
+  color: color-mix(in srgb, #0f2e26 42%, transparent);
+}
