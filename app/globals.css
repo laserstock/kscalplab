@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf9f6;
-  --foreground: #0f2e26;
-  --forest: #0f2e26;
-  --forest-deep: #0a211c;
-  --ivory: #faf9f6;
+  --background: #f9f8f4;
+  --foreground: #13261c;
+  --forest: #13261c;
+  --forest-deep: #0c1a14;
+  --ivory: #f9f8f4;
   --gold: #c5a059;
   --card: #ffffff;
   --muted: #4e615b;
@@ -41,8 +41,8 @@ body {
 }
 
 ::selection {
-  background: #0f2e26;
-  color: #faf9f6;
+  background: #13261c;
+  color: #f9f8f4;
 }
 
 :focus-visible {
@@ -51,5 +51,5 @@ body {
 }
 
 ::placeholder {
-  color: color-mix(in srgb, #0f2e26 42%, transparent);
+  color: color-mix(in srgb, #13261c 42%, transparent);
 }
