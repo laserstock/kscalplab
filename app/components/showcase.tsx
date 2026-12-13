@@ -202,7 +202,7 @@ export function Showcase({
                             id={item.id}
                             alt=""
                             sizes="220px"
-                            className="absolute inset-x-5 bottom-[4px] top-1 z-10 transition duration-500 ease-out group-hover:-translate-y-1.5 motion-reduce:transition-none"
+                            className="absolute inset-x-5 bottom-[12px] top-1 z-20 transition duration-500 ease-out group-hover:-translate-y-1.5 motion-reduce:transition-none"
                           />
                         </span>
                         <span className="mt-4 block min-h-[2.7rem] px-1 font-serif text-lg leading-tight text-forest">

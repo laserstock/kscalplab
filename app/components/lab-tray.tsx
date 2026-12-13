@@ -1,14 +1,16 @@
 export function LabTray({ className = "inset-x-2" }: { className?: string }) {
   return (
     <>
-      <span className={`pointer-events-none absolute bottom-0 z-0 h-[28px] ${className}`}>
-        <span className="absolute inset-x-5 bottom-0 h-[4px] rounded-[100%] bg-[rgba(19,38,28,0.55)]" />
-        <span className="absolute inset-x-0 bottom-[5px] h-[18px] rounded-[999px] bg-[linear-gradient(180deg,#ffffff_0%,#b4bec4_28%,#f7fafb_46%,#566066_100%)] p-[2px] shadow-[inset_0_1px_0_#fff,0_1px_0_rgba(255,255,255,0.65)]">
-          <span className="block h-full rounded-[999px] bg-[linear-gradient(180deg,#5d676e_0%,#d5dfe3_18%,#f8fbfc_46%,#c5ced3_100%)] shadow-[inset_0_5px_5px_rgba(22,30,36,0.55),inset_0_-2px_3px_rgba(255,255,255,0.75)]" />
-        </span>
+      <span
+        className={`pointer-events-none absolute bottom-0 z-[1] h-[5px] rounded-[100%] bg-[rgba(19,38,28,0.45)] blur-[1px] ${className}`}
+      />
+      <span className={`pointer-events-none absolute bottom-0 z-10 h-[34px] ${className}`} aria-hidden>
+        <span className="absolute inset-0 bg-[linear-gradient(180deg,#c5d0d6_0%,#6d787f_28%,#e4ebef_62%,#3e484e_100%)] [clip-path:polygon(8%_0,92%_0,100%_100%,0_100%)]" />
+        <span className="absolute inset-x-[5%] top-[4px] h-[18px] bg-[linear-gradient(180deg,#2a3338_0%,#7e8b92_26%,#e8eef1_68%,#c3ced4_100%)] shadow-[inset_0_8px_6px_rgba(16,22,26,0.55)] [clip-path:polygon(5%_0,95%_0,100%_100%,0_100%)]" />
+        <span className="absolute inset-x-[18%] top-[10px] h-px bg-white/70" />
       </span>
       <span
-        className={`pointer-events-none absolute bottom-[6px] z-20 h-[5px] rounded-[999px] bg-[linear-gradient(180deg,rgba(255,255,255,0.2),#e7eef1_40%,#7c878e)] shadow-[0_1px_0_rgba(255,255,255,0.9)] ${className}`}
+        className={`pointer-events-none absolute bottom-0 z-30 h-[9px] bg-[linear-gradient(180deg,#f4f7f8_0%,#c5d0d6_36%,#3e484e_100%)] shadow-[0_1px_0_rgba(255,255,255,0.85)] [clip-path:polygon(1%_0,99%_0,100%_100%,0_100%)] ${className}`}
       />
     </>
   );
@@ -16,21 +18,21 @@ export function LabTray({ className = "inset-x-2" }: { className?: string }) {
 
 export function TrayGlyph() {
   return (
-    <svg viewBox="0 0 72 26" className="h-6 w-16 shrink-0" aria-hidden>
-      <ellipse cx="36" cy="23" rx="26" ry="2" fill="rgba(19,38,28,0.55)" />
-      <rect x="6" y="8" width="60" height="12" rx="6" fill="url(#dockRim)" />
-      <rect x="9" y="10.5" width="54" height="7" rx="3.5" fill="url(#dockBed)" />
-      <rect x="16" y="11.2" width="40" height="1" rx="0.5" fill="#fff" opacity="0.75" />
+    <svg viewBox="0 0 72 28" className="h-7 w-16 shrink-0" aria-hidden>
+      <ellipse cx="36" cy="25" rx="26" ry="2.2" fill="rgba(19,38,28,0.5)" />
+      <path d="M10 10h52l6 10H4z" fill="url(#dockRim)" />
+      <path d="M14 12h44l4 6H10z" fill="url(#dockBed)" />
+      <path d="M18 13.2h36" stroke="#fff" strokeOpacity="0.75" strokeWidth="1" />
+      <path d="M8 20h56" stroke="#f4f7f8" strokeWidth="1.4" />
       <defs>
         <linearGradient id="dockRim" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffffff" />
-          <stop offset="0.35" stopColor="#8d98a0" />
-          <stop offset="0.55" stopColor="#f2f6f7" />
+          <stop offset="0.4" stopColor="#8d98a0" />
           <stop offset="1" stopColor="#566066" />
         </linearGradient>
         <linearGradient id="dockBed" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#5d676e" />
-          <stop offset="0.4" stopColor="#f7fafb" />
+          <stop offset="0" stopColor="#5c666d" />
+          <stop offset="0.45" stopColor="#f5f8f9" />
           <stop offset="1" stopColor="#c5ced3" />
         </linearGradient>
       </defs>

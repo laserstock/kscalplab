@@ -70,7 +70,7 @@ export function InspectModal({
               id={item.id}
               alt={copy.name}
               sizes="320px"
-              className="absolute inset-x-6 bottom-[4px] top-0 z-10"
+              className="absolute inset-x-6 bottom-[12px] top-0 z-20"
             />
           </div>
           <ul className="mt-6 grid grid-cols-6 gap-2">
