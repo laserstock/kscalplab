@@ -3,7 +3,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { beltItems, findItem, topTier, ui, type Locale, type Tier } from "../content";
-import { ProductArt } from "./product-art";
+import { ProductPhoto } from "./product-photo";
 
 type Line = { id: string; tier: Tier };
 
@@ -73,21 +73,35 @@ export function Showcase({
         <Arch className="h-52 w-28 opacity-80 sm:h-72 sm:w-44" />
       </div>
 
-      <header className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
-        <a href="#top" className="shrink-0 leading-none">
-          <span className="block font-serif text-[15px] tracking-[0.18em] text-forest sm:text-base">
-            KOREA PREMIUM
+      <header className="relative z-20 mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-3 px-5 py-4 sm:px-8">
+        <a href="#top" className="flex min-w-0 items-center gap-3">
+          <span className="grid h-11 w-11 shrink-0 place-items-center border border-gold bg-forest font-serif text-[1.7rem] leading-none text-ivory">
+            K
           </span>
-          <span className="mt-1 block font-serif text-[15px] tracking-[0.22em] text-forest sm:text-base">
-            SCALP LAB
+          <span className="min-w-0 leading-[1.15]">
+            <span className="block font-serif text-[12px] font-semibold tracking-[0.18em] text-forest sm:text-sm">
+              KOREA PREMIUM
+            </span>
+            <span className="mt-0.5 block font-serif text-[12px] font-semibold tracking-[0.18em] text-forest sm:text-sm">
+              SCALP LAB
+            </span>
           </span>
         </a>
-        <nav className="hidden items-center gap-6 text-[13px] text-forest/80 lg:flex" aria-label="Primary">
-          <a className="hover:text-forest" href="#about">{t.navAbout}</a>
-          <a className="hover:text-forest" href="#protocol">{t.navProtocol}</a>
-          <a className="hover:text-forest" href="#packages">{t.navPackages}</a>
-          <a className="hover:text-forest" href="#terms">{t.navTerms}</a>
-        </nav>
+        <div className="ml-auto flex items-center gap-5 lg:gap-6">
+          <nav className="hidden items-center gap-5 text-[13px] text-forest/80 lg:flex" aria-label="Primary">
+            <a className="hover:text-forest" href="#about">{t.navAbout}</a>
+            <a className="hover:text-forest" href="#protocol">{t.navProtocol}</a>
+            <a className="hover:text-forest" href="#packages">{t.navPackages}</a>
+            <a className="hover:text-forest" href="#terms">{t.navTerms}</a>
+          </nav>
+          <button
+            type="button"
+            onClick={onPreview}
+            className="shrink-0 bg-forest px-3 py-2.5 text-[12px] whitespace-nowrap text-ivory shadow-[inset_0_-2px_0_#C5A059] sm:px-4 sm:text-sm"
+          >
+            {t.requestCta}
+          </button>
+        </div>
       </header>
       <nav className="relative z-20 flex gap-4 overflow-x-auto px-5 pb-1 text-[12px] text-forest/75 lg:hidden" aria-label="Primary">
         <a href="#about">{t.navAbout}</a>
@@ -162,7 +176,7 @@ export function Showcase({
                 {beltItems.map((item) => {
                   const copyText = item[locale];
                   return (
-                    <li key={`${copy}-${item.id}`} className="w-[188px] shrink-0 px-2 sm:w-[230px] sm:px-3">
+                    <li key={`${copy}-${item.id}`} className="w-[196px] shrink-0 px-2 sm:w-[240px] sm:px-3">
                       <button
                         type="button"
                         className="group w-full text-center"
@@ -174,17 +188,19 @@ export function Showcase({
                           onSelect(item.id);
                         }}
                       >
-                        <span className="relative mx-auto block h-[188px] sm:h-[210px]">
+                        <span className="relative mx-auto block h-[200px] sm:h-[224px]">
                           <SilverTray />
-                          <ProductArt
+                          <ProductPhoto
                             id={item.id}
-                            className="absolute inset-x-3 bottom-2 z-10 h-[168px] transition duration-500 ease-out group-hover:-translate-y-1.5 sm:h-[186px]"
+                            alt=""
+                            sizes="220px"
+                            className="absolute inset-x-1 bottom-1 top-0 z-10 transition duration-500 ease-out group-hover:-translate-y-1.5 motion-reduce:transition-none"
                           />
                         </span>
-                        <span className="mt-3 block px-1 font-serif text-lg leading-tight text-forest">
+                        <span className="mt-4 block min-h-[2.7rem] px-1 font-serif text-lg leading-tight text-forest">
                           {copyText.name}
                         </span>
-                        <span className="mt-1 block px-2 text-[11px] leading-snug text-forest/65">
+                        <span className="mt-1 block min-h-[2rem] px-2 text-[11px] leading-snug text-forest/65">
                           {copyText.spec}
                         </span>
                       </button>
@@ -260,8 +276,9 @@ function Arch({ className, warm = false }: { className?: string; warm?: boolean 
 
 function SilverTray() {
   return (
-    <span className="absolute inset-x-2 bottom-0 z-0 block h-7 rounded-[50%] bg-[linear-gradient(180deg,#f4f2ec_0%,#c9c5bb_42%,#9b978d_100%)] shadow-[0_16px_18px_-10px_rgba(19,38,28,0.55),inset_0_1px_0_rgba(255,255,255,0.85)]">
-      <span className="absolute inset-x-4 top-1 block h-1.5 rounded-[50%] bg-white/70" />
+    <span className="absolute inset-x-1 bottom-0 z-0 block h-11 rounded-[1.35rem] border border-white/90 bg-[linear-gradient(180deg,#fbfcfd_0%,#e4e8ec_12%,#c5ccd3_28%,#9aa3ac_46%,#e8ecef_62%,#8d969e_100%)] shadow-[0_22px_22px_-14px_rgba(19,38,28,0.7),inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-7px_10px_rgba(55,64,72,0.28)]">
+      <span className="absolute inset-x-5 top-[3px] h-2 rounded-full bg-white/70" />
+      <span className="absolute inset-x-3 bottom-1.5 h-px bg-white/40" />
     </span>
   );
 }

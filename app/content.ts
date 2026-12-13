@@ -22,6 +22,30 @@ const certs = ["CGMP", "ISO 22716", "COA & MSDS Ready"] as const;
 
 export const certificates = certs;
 
+const productImages: Record<string, string> = {
+  analyzer: "/products/analyzer.jpg",
+  scaler: "/products/scaler.jpg",
+  shampoo: "/products/shampoo.jpg",
+  ampoule: "/products/ampoule.jpg",
+  tonic: "/products/tonic.jpg",
+  kit: "/products/kit.jpg",
+  pro: "/products/kit.jpg",
+  distributor: "/products/kit.jpg",
+};
+
+export function productImage(id: string) {
+  return productImages[id] ?? "/products/kit.jpg";
+}
+
+export const stepPhotos = [
+  "/editorial/scan.jpg",
+  "/editorial/scale.jpg",
+  "/editorial/spa.jpg",
+  "/editorial/infusion.jpg",
+] as const;
+
+export const labPhoto = "/editorial/lab.jpg";
+
 export const catalog: readonly CatalogItem[] = [
   {
     id: "analyzer",
@@ -194,6 +218,7 @@ export const ui = {
     navProtocol: "Protocol",
     navPackages: "Packages",
     navTerms: "B2B Terms",
+    requestCta: "Request Price List →",
     kicker: "Seoul & Ulsan · Global B2B",
     heroTitle: "Clinical scalp care, elevated.",
     heroSub:
@@ -245,7 +270,10 @@ export const ui = {
     aboutEyebrow: "About the desk",
     aboutTitle: "A Seoul & Ulsan export desk for Korean head spa.",
     aboutBody:
-      "Korea Premium Scalp Lab is the global B2B and R&D desk. We bundle Korean 500× diagnostic devices with CGMP scalp formulations into turn-key packages for salons, trichology clinics, and regional distributors. Production sits with a partnered facility in Ulsan. The commercial desk is in Seoul and Ulsan.",
+      "Korea Premium Scalp Lab is the global B2B and R&D desk. We bundle Korean 500× diagnostic hardware with CGMP and ISO 22716 scalp formulations into turn-key packages for salons, trichology clinics, and regional distributors. Production sits with a partnered facility in Ulsan. The commercial desk is in Seoul and Ulsan.",
+    aboutBadge: "Partnered R&D & Manufacturing — Seoul & Ulsan, South Korea",
+    aboutPhotoAlt: "Korean researcher at a formulation bench in a bright cosmetic laboratory",
+    stats: ["CGMP & ISO 22716 Certified", "500× Clinical Optics", "MOQ From 200 Units"],
     protocolEyebrow: "4-Step Protocol",
     protocolTitle: "One sequence, from the scan to the ampoule.",
     protocolLede: "Staff can repeat it. Guests can see it on the analyzer screen.",
@@ -267,6 +295,7 @@ export const ui = {
     navProtocol: "프로토콜",
     navPackages: "패키지",
     navTerms: "B2B 조건",
+    requestCta: "가격표 요청 →",
     kicker: "서울 & 울산 · 글로벌 B2B",
     heroTitle: "임상 두피 케어, 한 단 위로.",
     heroSub:
@@ -318,7 +347,10 @@ export const ui = {
     aboutEyebrow: "데스크 소개",
     aboutTitle: "한국 헤드스파를 위한 서울·울산 수출 데스크.",
     aboutBody:
-      "Korea Premium Scalp Lab은 글로벌 B2B·R&D 데스크입니다. 한국의 500× 진단 장비와 CGMP 두피 포뮬러를 묶어 살롱, 트리콜로지 클리닉, 지역 디스트리뷰터용 턴키 패키지로 구성합니다. 생산은 울산 파트너 시설, 영업 데스크는 서울과 울산입니다.",
+      "Korea Premium Scalp Lab은 글로벌 B2B·R&D 데스크입니다. 한국의 500× 진단 장비와 CGMP·ISO 22716 두피 포뮬러를 묶어 살롱, 트리콜로지 클리닉, 지역 디스트리뷰터용 턴키 패키지로 구성합니다. 생산은 울산 파트너 시설, 영업 데스크는 서울과 울산입니다.",
+    aboutBadge: "파트너 R&D & 제조 — 서울 & 울산, 대한민국",
+    aboutPhotoAlt: "밝은 화장품 연구실 벤치에 선 한국 여성 연구원",
+    stats: ["CGMP & ISO 22716 인증", "500× 임상 광학", "MOQ 200개부터"],
     protocolEyebrow: "4단계 프로토콜",
     protocolTitle: "스캔에서 앰플까지, 하나의 순서.",
     protocolLede: "스태프가 반복할 수 있고, 게스트는 분석기 화면으로 볼 수 있습니다.",
