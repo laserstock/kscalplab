@@ -2,8 +2,7 @@
 
 import { X } from "lucide-react";
 import { useEffect } from "react";
-import Image from "next/image";
-import { beltItems, certificates, findItem, productImage, tiers, ui, type Locale, type Tier } from "../content";
+import { beltItems, certificates, findItem, tiers, ui, type Locale, type Tier } from "../content";
 import { ProductPhoto } from "./product-photo";
 
 export function InspectModal({
@@ -85,9 +84,7 @@ export function InspectModal({
                   onClick={() => onSwitch(thumb.id)}
                   className={`block w-full border bg-white/70 p-1 ${thumb.id === item.id ? "border-gold" : "border-transparent"}`}
                 >
-                  <span className="relative block h-14 w-full">
-                    <Image src={productImage(thumb.id)} alt="" fill sizes="72px" className="object-contain" />
-                  </span>
+                  <ProductPhoto id={thumb.id} alt="" sizes="72px" className="relative block h-14 w-full" />
                 </button>
               </li>
             ))}

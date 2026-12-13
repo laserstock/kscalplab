@@ -23,18 +23,25 @@ const certs = ["CGMP", "ISO 22716", "COA & MSDS Ready"] as const;
 export const certificates = certs;
 
 const productImages: Record<string, string> = {
-  analyzer: "/products/analyzer.jpg",
-  scaler: "/products/scaler.jpg",
-  shampoo: "/products/shampoo.jpg",
-  ampoule: "/products/ampoule.jpg",
-  tonic: "/products/tonic.jpg",
-  kit: "/products/kit.jpg",
-  pro: "/products/kit.jpg",
-  distributor: "/products/kit.jpg",
+  analyzer: "/products/analyzer.png",
+  scaler: "/products/scaler.png",
+  shampoo: "/products/shampoo.png",
+  ampoule: "/products/ampoule.png",
+  tonic: "/products/tonic.png",
 };
 
+export const kitPieces = [
+  "/products/analyzer.png",
+  "/products/shampoo.png",
+  "/products/ampoule.png",
+] as const;
+
+export function isSetShot(id: string) {
+  return id === "kit" || id === "pro" || id === "distributor";
+}
+
 export function productImage(id: string) {
-  return productImages[id] ?? "/products/kit.jpg";
+  return productImages[id] ?? kitPieces[0];
 }
 
 export const stepPhotos = [
