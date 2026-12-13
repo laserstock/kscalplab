@@ -2,7 +2,8 @@
 
 import { X } from "lucide-react";
 import { useEffect } from "react";
-import { beltItems, certificates, findItem, tiers, ui, type Locale, type Tier } from "../content";
+import { beltItems, certificates, findItem, isSetShot, tiers, ui, type Locale, type Tier } from "../content";
+import { LabTray } from "./lab-tray";
 import { ProductPhoto } from "./product-photo";
 
 export function InspectModal({
@@ -63,16 +64,14 @@ export function InspectModal({
           <span className="sr-only">{t.close}</span>
         </button>
         <div className="relative flex flex-col bg-[linear-gradient(180deg,#f7f1e6,#e7dccb)] p-6 sm:p-8">
-          <div className="relative mx-auto h-80 w-full max-w-xs">
+          <div className={`relative mx-auto h-80 w-full ${isSetShot(item.id) ? "max-w-md" : "max-w-xs"}`}>
+            <LabTray className={isSetShot(item.id) ? "inset-x-0" : "inset-x-2"} />
             <ProductPhoto
               id={item.id}
               alt={copy.name}
               sizes="320px"
-              className="absolute inset-x-0 bottom-10 top-0"
+              className="absolute inset-x-6 bottom-[4px] top-0 z-10"
             />
-            <span className="absolute inset-x-3 bottom-1 block h-12 rounded-[1.5rem] border border-white/90 bg-[linear-gradient(180deg,#fbfcfd_0%,#d5dbe1_22%,#a7b0b8_48%,#e7ebef_64%,#8f989f_100%)] shadow-[0_22px_22px_-16px_rgba(19,38,28,0.75),inset_0_1px_0_#fff,inset_0_-8px_10px_rgba(55,64,72,0.28)]">
-              <span className="absolute inset-x-6 top-1 h-2 rounded-full bg-white/70" />
-            </span>
           </div>
           <ul className="mt-6 grid grid-cols-6 gap-2">
             {beltItems.map((thumb) => (
@@ -84,7 +83,7 @@ export function InspectModal({
                   onClick={() => onSwitch(thumb.id)}
                   className={`block w-full border bg-white/70 p-1 ${thumb.id === item.id ? "border-gold" : "border-transparent"}`}
                 >
-                  <ProductPhoto id={thumb.id} alt="" sizes="72px" className="relative block h-14 w-full" />
+                  <ProductPhoto id={thumb.id} alt="" sizes="72px" contact={false} className="relative block h-14 w-full" />
                 </button>
               </li>
             ))}

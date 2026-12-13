@@ -3,6 +3,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { beltItems, findItem, topTier, ui, type Locale, type Tier } from "../content";
+import { LabTray, TrayGlyph } from "./lab-tray";
 import { ProductPhoto } from "./product-photo";
 
 type Line = { id: string; tier: Tier };
@@ -110,18 +111,18 @@ export function Showcase({
         <a href="#terms">{t.navTerms}</a>
       </nav>
 
-      <div className="relative z-10 mx-auto max-w-3xl px-5 pt-2 text-center sm:pt-6">
+      <div className="relative z-10 mx-auto max-w-6xl px-5 pt-1 text-center sm:pt-3">
         <p className="text-[11px] tracking-[0.22em] text-gold uppercase">{t.kicker}</p>
-        <h1 className="mt-3 font-serif text-5xl leading-[0.95] text-forest sm:text-6xl lg:text-7xl">
+        <h1 className="mt-2 font-serif text-4xl leading-[1.05] text-balance text-forest md:text-[clamp(2rem,4.6vw,56px)] md:whitespace-nowrap">
           {t.heroTitle}
         </h1>
-        <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-forest/75 sm:text-base">
+        <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-forest/75 sm:text-base">
           {t.heroSub}
         </p>
       </div>
 
       <div
-        className="relative z-10 mt-8 sm:mt-12"
+        className="relative z-10 mt-5 sm:mt-7"
         onMouseEnter={() => {
           if (window.matchMedia("(hover: hover)").matches) paused.current = true;
         }}
@@ -176,7 +177,14 @@ export function Showcase({
                 {beltItems.map((item) => {
                   const copyText = item[locale];
                   return (
-                    <li key={`${copy}-${item.id}`} className="w-[196px] shrink-0 px-2 sm:w-[240px] sm:px-3">
+                    <li
+                      key={`${copy}-${item.id}`}
+                      className={
+                        item.id === "kit"
+                          ? "w-[268px] shrink-0 px-2 sm:w-[324px] sm:px-3"
+                          : "w-[196px] shrink-0 px-2 sm:w-[240px] sm:px-3"
+                      }
+                    >
                       <button
                         type="button"
                         className="group w-full text-center"
@@ -188,13 +196,13 @@ export function Showcase({
                           onSelect(item.id);
                         }}
                       >
-                        <span className="relative mx-auto block h-[200px] sm:h-[224px]">
-                          <SilverTray />
+                        <span className="relative mx-auto block h-[200px] sm:h-[220px]">
+                          <LabTray className={item.id === "kit" ? "inset-x-0" : "inset-x-2"} />
                           <ProductPhoto
                             id={item.id}
                             alt=""
                             sizes="220px"
-                            className="absolute inset-x-1 bottom-1 top-0 z-10 transition duration-500 ease-out group-hover:-translate-y-1.5 motion-reduce:transition-none"
+                            className="absolute inset-x-5 bottom-[4px] top-1 z-10 transition duration-500 ease-out group-hover:-translate-y-1.5 motion-reduce:transition-none"
                           />
                         </span>
                         <span className="mt-4 block min-h-[2.7rem] px-1 font-serif text-lg leading-tight text-forest">
@@ -274,27 +282,3 @@ function Arch({ className, warm = false }: { className?: string; warm?: boolean 
   );
 }
 
-function SilverTray() {
-  return (
-    <span className="absolute inset-x-1 bottom-0 z-0 block h-11 rounded-[1.35rem] border border-white/90 bg-[linear-gradient(180deg,#fbfcfd_0%,#e4e8ec_12%,#c5ccd3_28%,#9aa3ac_46%,#e8ecef_62%,#8d969e_100%)] shadow-[0_22px_22px_-14px_rgba(19,38,28,0.7),inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-7px_10px_rgba(55,64,72,0.28)]">
-      <span className="absolute inset-x-5 top-[3px] h-2 rounded-full bg-white/70" />
-      <span className="absolute inset-x-3 bottom-1.5 h-px bg-white/40" />
-    </span>
-  );
-}
-
-function TrayGlyph() {
-  return (
-    <svg viewBox="0 0 64 40" className="h-10 w-16 shrink-0" aria-hidden>
-      <ellipse cx="32" cy="24" rx="26" ry="10" fill="#d9d4c8" />
-      <ellipse cx="32" cy="20" rx="26" ry="10" fill="url(#trayMetal)" />
-      <ellipse cx="32" cy="18" rx="16" ry="4" fill="#fff" opacity="0.45" />
-      <defs>
-        <linearGradient id="trayMetal" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f7f5f0" />
-          <stop offset="1" stopColor="#b9b4a8" />
-        </linearGradient>
-      </defs>
-    </svg>
-  );
-}
